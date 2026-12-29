@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Panel</class>
+ <widget class="QWidget" name="Panel">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1170</width><height>840</height></rect></property>
+  <property name="windowTitle"><string>IMU Desk · 七路惯性数据采集</string></property>
+  <property name="styleSheet"><string notr="true">QWidget#Panel { background:#f1f5f8; }
+QLabel { color:#365166; font-size:14px; }
+QLabel#titleLabel { font-size:23px; font-weight:600; color:#172f44; }
+QLabel#stateLabel { padding:5px 15px; color:#086f67; background:#d9f2ed; border-radius:12px; }
+QLabel#recordLabel,QLabel#statusLabel { font-size:13px; color:#526d80; }
+QComboBox,QPushButton { font-size:14px; color:#163c55; background:white;
+border:1px solid #c5d3dc; border-radius:5px; padding:7px 13px; }
+QComboBox { min-width:140px; }
+QPushButton:hover { background:#e2edf4; }
+QPushButton#udpButton:enabled { background:#087c72; color:white; border-color:#087c72; }
+QPushButton#udpButton:hover:enabled { background:#06665e; }
+QPushButton#recordButton:enabled { color:#bf3737; border-color:#da8282; }
+QPushButton#endRecordButton:enabled { color:white; background:#c43d43; border-color:#c43d43; }
+QPushButton:disabled { background:#e7edf1; color:#7c91a2; }
+QTableWidget { color:#253e53; font-size:14px; background:white; alternate-background-color:#f8fafc;
+selection-background-color:#d9f2ed; selection-color:#075651; border:1px solid #d2dfe7; }
+QHeaderView::section { color:#365971; font-size:13px; background:#e2ecf3; padding:7px 1px; border:0; }</string></property>
+  <layout class="QVBoxLayout" name="verticalLayout" stretch="0,0,0,0,0,1,0">
+   <property name="spacing"><number>9</number></property>
+   <item>
+    <layout class="QHBoxLayout" name="titleLayout">
+     <item><widget class="QLabel" name="titleLabel"><property name="text"><string>IMU Desk</string></property></widget></item>
+     <item><widget class="QLabel" name="stateLabel"><property name="text"><string>待机</string></property></widget></item>
+     <item><spacer name="titleSpace"><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+     <item><widget class="QLabel" name="ipLabel"><property name="text"><string>本机 IPv4</string></property>
+      <property name="textInteractionFlags"><set>Qt::TextSelectableByMouse</set></property></widget></item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <item><widget class="QPushButton" name="udpButton"><property name="text"><string>开始接收</string></property></widget></item>
+     <item><widget class="QPushButton" name="recordButton"><property name="text"><string>开始录制</string></property></widget></item>
+     <item><widget class="QPushButton" name="endRecordButton"><property name="text"><string>停止录制</string></property></widget></item>
+     <item><widget class="QPushButton" name="folderButton"><property name="text"><string>录制目录</string></property></widget></item>
+     <item><spacer name="toolSpace"><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+    </layout>
+   </item>
+   <item><widget class="QLabel" name="recordLabel">
+    <property name="text"><string>录制目录</string></property>
+    <property name="textFormat"><enum>Qt::PlainText</enum></property>
+    <property name="textInteractionFlags"><set>Qt::TextSelectableByMouse</set></property>
+    <property name="wordWrap"><bool>true</bool></property>
+   </widget></item>
+   <item><widget class="QTableWidget" name="table">
+    <property name="minimumSize"><size><width>0</width><height>233</height></size></property>
+    <property name="alternatingRowColors"><bool>true</bool></property>
+    <property name="showGrid"><bool>false</bool></property>
+    <property name="selectionMode"><enum>QAbstractItemView::SingleSelection</enum></property>
+    <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+    <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+    <attribute name="verticalHeaderVisible"><bool>false</bool></attribute>
+    <column><property name="text"><string>设备 / 部位</string></property></column>
+    <column><property name="text"><string>端口</string></property></column>
+    <column><property name="text"><string>状态</string></property></column>
+    <column><property name="text"><string>电量</string></property></column>
+    <column><property name="text"><string>ax / m/s²</string></property></column>
+    <column><property name="text"><string>ay / m/s²</string></property></column>
+    <column><property name="text"><string>az / m/s²</string></property></column>
+    <column><property name="text"><string>gx / °/s</string></property></column>
+    <column><property name="text"><string>gy / °/s</string></property></column>
+    <column><property name="text"><string>gz / °/s</string></property></column>
+    <column><property name="text"><string>样本数</string></property></column>
+   </widget></item>
+   <item>
+    <layout class="QHBoxLayout" name="channelLayout">
+     <item><widget class="QComboBox" name="deviceBox"/></item>
+     <item><widget class="QPushButton" name="windowButton"><property name="text"><string>独立窗口</string></property></widget></item>
+     <item><spacer name="channelSpace"><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+     <item><widget class="QLabel" name="legendLabel">
+      <property name="text"><string>&lt;b style="color:#087f8c"&gt;━━　X 轴&lt;/b&gt;　　 &lt;b style="color:#356ad1"&gt;━━　Y 轴&lt;/b&gt;　　 &lt;b style="color:#c46722"&gt;━━　Z 轴&lt;/b&gt;　</string></property>
+     </widget></item>
+    </layout>
+   </item>
+   <item><widget class="QWidget" name="plotHost" native="true"/></item>
+   <item><widget class="QLabel" name="statusLabel">
+    <property name="text"><string>就绪</string></property>
+    <property name="textFormat"><enum>Qt::PlainText</enum></property>
+    <property name="wordWrap"><bool>true</bool></property>
+   </widget></item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
